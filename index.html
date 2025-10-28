@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grand Hyper - طلب واتساب</title>
+<style>
+body {
+    font-family:'Segoe UI', Tahoma, Cairo, sans-serif;
+    background: url('super.png') no-repeat center center/cover;
+    margin:0;
+    padding:0;
+    color:#333;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+.container {
+    background: rgba(255,255,255,0.95);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+    width: 100%;
+    max-width: 550px;
+    animation: fadeIn 1s ease;
+}
+h1 {
+    color: #ff6b35;
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 26px;
+}
+#logo {
+    display: block;
+    margin: 0 auto 20px auto;
+    width: 120px;
+}
+textarea, input, select {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 16px;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    background: #f9f9f9;
+    color: #333;
+    font-size: 15px;
+    transition: 0.3s;
+}
+textarea:focus, input:focus, select:focus {
+    border-color: #ff6b35;
+    outline: none;
+    box-shadow: 0 0 8px #ff6b35;
+}
+button {
+    width: 100%;
+    padding: 16px;
+    background: #ff6b35;
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+}
+button:hover {
+    background: #ff834d;
+    transform: scale(1.05);
+}
+#instapayNumber {
+    display:none;
+    text-align:center;
+    margin-top:10px;
+    font-weight:bold;
+    color:#ff6b35;
+}
+@keyframes fadeIn {
+    0% {opacity:0; transform:translateY(-20px);}
+    100% {opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+<body>
+<div class="container">
+<img id="logo" src="C:\Users\Tech Trick\Desktop\super-market\images.png" alt="Grand Hyper Logo" />
+<h1>اطلب ما تحب من Grand Hyper</h1>
+<label for="orderText">اكتب طلبك:</label>
+<textarea id="orderText" rows="6" placeholder="""></textarea>
+<label for="customerName">الاسم:</label>
+<input type="text" id="customerName" placeholder="الاسم" />
+<label for="customerPhone">رقم الهاتف:</label>
+<input type="text" id="customerPhone" placeholder="رقم الهاتف" />
+<label for="buildingNumber">رقم العمارة:</label>
+<input type="text" id="buildingNumber" placeholder="رقم العمارة" />
+<label for="entranceNumber">رقم المدخل:</label>
+<input type="text" id="entranceNumber" placeholder="رقم المدخل" />
+<label for="floorNumber">الدور:</label>
+<input type="text" id="floorNumber" placeholder="الدور" />
+<label for="apartmentNumber">رقم الشقة:</label>
+<input type="text" id="apartmentNumber" placeholder="رقم الشقة" />
+<label for="paymentMethod">طريقة الدفع:</label>
+<select id="paymentMethod" onchange="showInstapay()">
+  <option value="كاش">الدفع كاش</option>
+  <option value="Instapay">Instapay</option>
+</select>
+<div id="instapayNumber">رقم الانستا باي: 01205064827
+    حساب بنكي باسم : محمد
+</div>
+<button onclick="sendWhatsApp()">إرسال الطلب عبر واتساب</button>
+</div>
+<script>
+function showInstapay(){
+  const method = document.getElementById('paymentMethod').value;
+  const instapayDiv = document.getElementById('instapayNumber');
+  if(method === 'Instapay'){
+    instapayDiv.style.display = 'block';
+  }else{
+    instapayDiv.style.display = 'none';
+  }
+}
+function sendWhatsApp(){
+  const order = document.getElementById('orderText').value.trim();
+  const name = document.getElementById('customerName').value.trim();
+  const phone = document.getElementById('customerPhone').value.trim();
+  const building = document.getElementById('buildingNumber').value.trim();
+  const entrance = document.getElementById('entranceNumber').value.trim();
+  const floor = document.getElementById('floorNumber').value.trim();
+  const apartment = document.getElementById('apartmentNumber').value.trim();
+  const payment = document.getElementById('paymentMethod').value;
+
+  if(!order || !name || !phone || !building || !entrance || !floor || !apartment){
+    alert('من فضلك املأ جميع الحقول.');
+    return;
+  }
+
+  const message = ` المشتريات المطلوبه\n====================\n${order}\n--------------------\n بيانات العميل\nالاسم: ${name}\nرقم الهاتف: ${phone}\nرقم العمارة: ${building}\nرقم المدخل: ${entrance}\nالدور: ${floor}\nرقم الشقة: ${apartment}\n--------------------\n طريقة الدفع: ${payment}`;
+
+  const url = `https://wa.me/201224867717?text=${encodeURIComponent(message)}`;
+  window.open(url,'_blank');
+}
+</script>
+</body>
+</html>
